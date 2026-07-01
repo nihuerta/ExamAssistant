@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: exam-assistant
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data          # Persistir PDFs subidos
+      - ./chats:/app/chats        # Persistir historial de chats
+      - ./chroma_db:/app/chroma_db  # Persistir base de datos vectorial
+    env_file:
+      - .env  # Opcional: API keys de Gemini
+    environment:
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
